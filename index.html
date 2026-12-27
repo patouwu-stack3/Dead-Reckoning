@@ -1,135 +1,137 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dead Reckoning - Download the Windows Game</title>
-    <meta name="description" content="Download Dead Reckoning for Windows: a strategy and survival game with four factions, allied bots, zombies and cooperative multiplayer.">
-    <meta name="keywords" content="Dead Reckoning, Dead Reckoning game, download Dead Reckoning, Windows strategy game, zombie strategy game">
-    <meta name="robots" content="index, follow">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Dead Reckoning - Windows Game">
-    <meta property="og:description" content="Download Dead Reckoning for Windows, a strategy and survival game with four unique factions.">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Dead Reckoning - Windows Game">
-    <meta name="twitter:description" content="Download Dead Reckoning for Windows.">
-    <meta name="application-name" content="Dead Reckoning">
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "Dead Reckoning",
-            "applicationCategory": "Game",
-            "operatingSystem": "Windows",
-            "description": "A strategy and survival game with four factions, allied bots and evolving zombies.",
-            "downloadUrl": "https://github.com/patouwu-stack3/Dead-Reckoning/releases/latest/download/Dead.Reckoning.exe"
-        }
-    </script>
-    <style>
-        :root {
-            color-scheme: dark;
-            font-family: Arial, Helvetica, sans-serif;
-            background: #090b10;
-            color: #f4f6f8;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            min-height: 100vh;
-            margin: 0;
-            display: grid;
-            place-items: center;
-            padding: 24px;
-            background:
-                radial-gradient(circle at 50% 42%, rgba(80, 154, 132, .20), transparent 36%),
-                linear-gradient(135deg, #05070a, #10151c);
-        }
-
-        main {
-            width: min(620px, 100%);
-            padding: clamp(32px, 7vw, 64px);
-            text-align: center;
-            border: 1px solid rgba(166, 204, 193, .18);
-            border-radius: 24px;
-            background: rgba(10, 13, 18, .78);
-            box-shadow: 0 30px 90px rgba(0, 0, 0, .55);
-        }
-
-        .eyebrow {
-            margin: 0 0 16px;
-            color: #7bd3be;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .22em;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(44px, 10vw, 82px);
-            line-height: .92;
-            letter-spacing: -.055em;
-            text-transform: uppercase;
-        }
-
-        h1 span {
-            display: block;
-            color: #7bd3be;
-        }
-
-        p {
-            max-width: 470px;
-            margin: 24px auto 32px;
-            color: #aeb7c1;
-            font-size: clamp(16px, 2vw, 18px);
-            line-height: 1.65;
-        }
-
-        .download {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 240px;
-            padding: 16px 30px;
-            border-radius: 999px;
-            background: #7bd3be;
-            color: #08110f;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: .08em;
-            text-decoration: none;
-            text-transform: uppercase;
-            box-shadow: 0 12px 32px rgba(123, 211, 190, .22);
-            transition: transform .2s ease, background .2s ease;
-        }
-
-        .download:hover {
-            transform: translateY(-2px);
-            background: #97e4d1;
-        }
-
-        .download:focus-visible {
-            outline: 3px solid #fff;
-            outline-offset: 4px;
-        }
-
-        small {
-            display: block;
-            margin-top: 18px;
-            color: #7f8b93;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1112">
+  <meta name="description" content="Defiende tu base, elige una facción y sobrevive a las hordas en Dead Reckoning, un juego de estrategia y supervivencia para Windows." data-es="Defiende tu base, elige una facción y sobrevive a las hordas en Dead Reckoning, un juego de estrategia y supervivencia para Windows." data-en="Defend your base, choose a faction, and survive the hordes in Dead Reckoning, a strategy and survival game for Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dead Reckoning — Estrategia contra la infección" data-es="Dead Reckoning — Estrategia contra la infección" data-en="Dead Reckoning — Strategy against the infection">
+  <meta property="og:description" content="Cuatro facciones. Una frontera que no puede caer. Descubre Dead Reckoning para Windows." data-es="Cuatro facciones. Una frontera que no puede caer. Descubre Dead Reckoning para Windows." data-en="Four factions. One frontier that cannot fall. Discover Dead Reckoning for Windows.">
+  <meta property="og:image" content="https://patouwu-stack3.github.io/Dead-Reckoning/game-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dead Reckoning — Estrategia contra la infección" data-es="Dead Reckoning — Estrategia contra la infección" data-en="Dead Reckoning — Strategy against the infection">
+  <meta name="twitter:description" content="Cuatro facciones. Una frontera que no puede caer." data-es="Cuatro facciones. Una frontera que no puede caer." data-en="Four factions. One frontier that cannot fall.">
+  <link rel="icon" type="image/png" sizes="256x256" href="game-icon.png">
+  <link rel="alternate icon" href="favicon.ico">
+  <title>Dead Reckoning — Estrategia contra la infección</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090e10;--panel:#101719;--line:#283638;--ink:#edf4ef;--muted:#a2b1ad;--mint:#83d7c0;--gold:#efc56e;--red:#ef7169;--blue:#72b8ff;--purple:#bb9bff;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-synthesis:none;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+    *{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 76% 2%,#203b322b,transparent 32rem),linear-gradient(180deg,#0c1213 0%,#0a1011 48%,#0d1314 100%)}a{color:inherit}button{font:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:14px;font-weight:850;letter-spacing:.08em}.brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 0 25px #83d7c033}.brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:.2em;margin-top:3px}.nav{display:flex;align-items:center;gap:26px;color:#b8c4c0;font-size:13px}.nav a{text-decoration:none}.nav a:hover{color:var(--mint)}.lang{border:1px solid #40504d;background:#121b1b;color:var(--ink);border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}.lang:hover{border-color:var(--mint)}
+    .hero{min-height:610px;display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center;padding:76px 0 88px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before{content:"";width:26px;height:1px;background:var(--mint)}h1{font-size:clamp(52px,8vw,94px);line-height:.84;letter-spacing:-.075em;margin:22px 0 24px;text-transform:uppercase}h1 span{display:block;color:var(--mint)}.hero-copy>p{max-width:525px;color:#b7c3bf;font-size:18px;line-height:1.7;margin:0 0 29px}.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.download{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 23px;border-radius:999px;background:var(--mint);color:#07120f;text-decoration:none;font-size:13px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 10px 32px #83d7c029;transition:transform .18s,background .18s}.download:hover{transform:translateY(-2px);background:#a1ead5}.download svg{width:17px;height:17px}.secondary{color:#c6d2ce;text-decoration:none;font-size:13px;font-weight:700}.secondary:hover{color:var(--mint)}.micro{margin-top:15px;color:#82918d;font-size:11px;letter-spacing:.03em}
+    .showcase{position:relative;min-height:400px;border:1px solid #64787339;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#172320,#0e1717 55%,#121c1d);box-shadow:0 28px 75px #0008}.showcase:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)}.scan{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 55%,#8ddbc013,transparent 58%)}.battle{position:absolute;inset:38px 28px 72px;transform:perspective(700px) rotateX(53deg) rotateZ(-8deg) scale(1.08);border:1px solid #78967b55;border-radius:12px;background:repeating-linear-gradient(0deg,#304b37 0 19px,#37533e 20px 21px),repeating-linear-gradient(90deg,#0000 0 19px,#b2d39b1c 20px 21px);box-shadow:0 35px 45px #0008}.road{position:absolute;left:0;right:0;top:46%;height:30px;background:linear-gradient(#806d4c,#aa9260 50%,#675a40);box-shadow:0 3px 0 #423c2b}.road:after{content:"";position:absolute;top:-85px;bottom:-85px;left:48%;width:26px;background:#957e55;transform:rotate(33deg);box-shadow:0 2px 0 #423c2b}.base-shape{position:absolute;width:105px;height:78px;left:12%;top:13%;border:6px solid #778995;background:linear-gradient(145deg,#263746,#101a24);box-shadow:0 13px 0 #0b1118,0 0 0 2px #9aa9ad}.base-shape:before{content:"";position:absolute;left:20px;right:20px;top:-22px;height:28px;background:#243744;border-top:6px solid var(--mint);box-shadow:0 6px #111b21}.base-shape:after{content:"";position:absolute;left:34px;right:34px;top:-13px;height:6px;background:#77d8c4;box-shadow:0 0 14px #82dfc7}.unit{position:absolute;width:12px;height:24px;border-radius:7px 7px 4px 4px;background:var(--gold);box-shadow:0 4px 0 #20251c,0 0 0 3px #1a201b}.unit:before{content:"";position:absolute;width:14px;height:12px;border-radius:50%;background:inherit;left:-1px;top:-9px;border:2px solid #252c23}.u1{left:43%;top:35%}.u2{left:49%;top:30%;background:#72b8ff}.u3{left:54%;top:42%;background:#72b8ff}.u4{left:63%;top:34%;background:#83d7c0}.u5{left:70%;top:45%;background:#83d7c0}.enemy{position:absolute;width:15px;height:15px;border-radius:50%;background:#bd5650;box-shadow:0 0 18px #ed716666}.e1{left:77%;top:66%}.e2{left:67%;top:72%}.e3{left:85%;top:55%}.beam{position:absolute;left:52%;top:38%;width:24%;height:2px;background:#7ce8d2;transform:rotate(22deg);box-shadow:0 0 9px #7ce8d2}.showcase-label{position:absolute;left:22px;bottom:21px;display:flex;align-items:center;gap:11px;color:#dce7e2;font-size:11px;letter-spacing:.11em;text-transform:uppercase}.live-dot{width:8px;height:8px;border-radius:50%;background:#83d7c0;box-shadow:0 0 13px #83d7c0}.floating{position:absolute;right:17px;top:17px;border:1px solid #71837d55;background:#101918dc;padding:9px 12px;border-radius:9px;color:#c4d0cc;font:11px ui-monospace,monospace}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;margin-bottom:94px}.stat{padding:0 23px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat b{display:block;color:var(--mint);font-size:22px;letter-spacing:-.04em}.stat span{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+    section{scroll-margin-top:28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:27px}.section-kicker{color:var(--mint);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.05em;margin:9px 0 0}.section-head p{max-width:400px;color:var(--muted);font-size:14px;line-height:1.65;margin:0}.features{margin-bottom:105px}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{min-height:200px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#121b1c,#0e1516);transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#83d7c066}.iconbox{width:37px;height:37px;border-radius:10px;display:grid;place-items:center;background:#83d7c015;color:var(--mint);margin-bottom:20px}.iconbox svg{width:20px;height:20px}.card h3{font-size:15px;margin:0 0 9px}.card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+    .factions{margin-bottom:105px}.faction-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.faction{position:relative;min-height:185px;padding:21px;border:1px solid var(--line);border-radius:14px;background:#101718;overflow:hidden}.faction:after{content:"";position:absolute;width:100px;height:100px;right:-42px;bottom:-52px;border-radius:50%;background:var(--faction);filter:blur(35px);opacity:.25}.faction-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.faction-mark{width:34px;height:34px;border-radius:50%;background:var(--faction);box-shadow:0 0 24px color-mix(in srgb,var(--faction),transparent 55%)}.faction-num{color:#778682;font:11px ui-monospace,monospace}.faction h3{font-size:16px;margin:0 0 8px}.faction p{position:relative;z-index:1;color:var(--muted);font-size:12px;line-height:1.55;margin:0}
+    .play{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:100px}.play-panel{padding:28px;border-radius:16px;border:1px solid var(--line);background:#101718}.play-panel h3{font-size:18px;margin:0 0 8px}.play-panel>p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 22px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.control{display:flex;align-items:center;gap:11px;color:#cbd6d2;font-size:12px}.key{min-width:46px;padding:7px 9px;text-align:center;background:#192323;border:1px solid #344341;border-radius:7px;color:#e8f1ed;font:700 11px ui-monospace,monospace}.bullet-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}.bullet-list li{display:flex;gap:10px;align-items:flex-start;color:#cbd6d2;font-size:13px;line-height:1.5}.bullet-list li:before{content:"+";color:var(--mint);font-weight:900}
+    .download-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 38px;margin-bottom:82px;border:1px solid #83d7c04a;border-radius:18px;background:radial-gradient(ellipse at 80% 0%,#83d7c018,transparent 55%),#101718}.download-panel h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.045em;margin:0 0 9px}.download-panel p{color:var(--muted);font-size:13px;margin:0;line-height:1.6}.download-meta{margin-top:12px;color:#7e8d88;font-size:11px}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:23px 0 30px;border-top:1px solid var(--line);color:#83918d;font-size:11px}.footer-brand{display:flex;align-items:center;gap:9px}.footer-brand img{width:26px;height:26px;border-radius:7px}.footer a{color:#aab9b3;text-decoration:none}.footer a:hover{color:var(--mint)}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:34px;padding-top:60px}.showcase{min-height:340px}.feature-grid,.faction-grid{grid-template-columns:repeat(2,1fr)}.stats{margin-bottom:72px}.features,.factions{margin-bottom:78px}.section-head{align-items:flex-start;flex-direction:column}.play{margin-bottom:75px}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1120px)}.topbar{height:66px}.nav{gap:10px}.nav a{display:none}.brand{font-size:12px}.brand img{width:36px;height:36px}.hero{min-height:0;padding:58px 0 58px;gap:28px}h1{font-size:clamp(53px,16vw,78px)}.hero-copy>p{font-size:16px}.showcase{min-height:285px}.battle{inset:36px 15px 57px;transform:perspective(650px) rotateX(53deg) rotateZ(-8deg) scale(1.02)}.stats{padding:17px 0;margin-bottom:62px}.stat{padding:0 10px}.stat b{font-size:18px}.stat span{font-size:10px}.feature-grid,.faction-grid{gap:9px}.card,.faction{padding:16px;min-height:190px}.play{grid-template-columns:1fr;gap:12px}.play-panel{padding:22px}.controls{gap:12px 6px}.download-panel{align-items:flex-start;flex-direction:column;padding:25px 22px}.footer{align-items:flex-start;flex-direction:column}.section-head h2{font-size:31px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-    <main>
-        <p class="eyebrow">Windows desktop game</p>
-        <h1>Dead <span>Reckoning</span></h1>
-        <p>Download the final Windows version. The game runs without installing Python or other dependencies.</p>
-        <a class="download" href="https://github.com/patouwu-stack3/Dead-Reckoning/releases/latest/download/Dead.Reckoning.exe" download>Download for Windows</a>
-        <small>Single executable · Windows 10/11</small>
-    </main>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Dead Reckoning home"><img src="game-icon.png" alt=""><span>DEAD RECKONING<span data-es="JUEGO DE ESTRATEGIA" data-en="STRATEGY GAME">JUEGO DE ESTRATEGIA</span></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#game" data-es="El juego" data-en="The game">El juego</a>
+      <a href="#factions" data-es="Facciones" data-en="Factions">Facciones</a>
+      <a href="#controls" data-es="Cómo jugar" data-en="How to play">Cómo jugar</a>
+      <button class="lang" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+    </nav>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow" data-es="Estrategia · Supervivencia · Windows" data-en="Strategy · Survival · Windows">Estrategia · Supervivencia · Windows</div>
+        <h1 id="hero-title">Dead <span>Reckoning</span></h1>
+        <p data-es="Construye tu base, coordina a tus tropas y aguanta las oleadas. En un mundo al borde del colapso, cada decisión cuenta." data-en="Build your base, lead your troops, and hold against the waves. In a world on the edge of collapse, every decision counts.">Construye tu base, coordina a tus tropas y aguanta las oleadas. En un mundo al borde del colapso, cada decisión cuenta.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/patouwu-stack3/Dead-Reckoning/releases/latest/download/Dead.Reckoning.exe">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v3h16v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-es="Descargar para Windows" data-en="Download for Windows">Descargar para Windows</span>
+          </a>
+          <a class="secondary" href="#game" data-es="Conoce el juego ↓" data-en="Explore the game ↓">Conoce el juego ↓</a>
+        </div>
+        <div class="micro" data-es="Ejecutable para Windows 10/11 · No requiere instalar Python" data-en="Windows 10/11 executable · No Python installation required">Ejecutable para Windows 10/11 · No requiere instalar Python</div>
+      </div>
+      <div class="showcase" role="img" aria-label="Ilustración de una base y tropas defendiendo una ruta ante infectados" data-label-es="Ilustración de una base y tropas defendiendo una ruta ante infectados" data-label-en="Illustration of a base and troops defending a route from infected">
+        <div class="scan"></div><div class="floating">SECTOR 04&nbsp; / &nbsp;HOLD</div>
+        <div class="battle"><div class="road"></div><div class="base-shape"></div><div class="beam"></div><i class="unit u1"></i><i class="unit u2"></i><i class="unit u3"></i><i class="unit u4"></i><i class="unit u5"></i><i class="enemy e1"></i><i class="enemy e2"></i><i class="enemy e3"></i></div>
+        <div class="showcase-label"><span class="live-dot"></span><span data-es="La defensa empieza ahora" data-en="The defense starts now">La defensa empieza ahora</span></div>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Game overview">
+      <div class="stat"><b>04</b><span data-es="facciones jugables" data-en="playable factions">facciones jugables</span></div>
+      <div class="stat"><b>RTS</b><span data-es="estrategia en tiempo real" data-en="real-time strategy">estrategia en tiempo real</span></div>
+      <div class="stat"><b>CO-OP</b><span data-es="partidas con aliados" data-en="play with allies">partidas con aliados</span></div>
+    </div>
+
+    <section id="game" class="features">
+      <div class="section-head"><div><div class="section-kicker" data-es="El campo de batalla" data-en="The battlefield">El campo de batalla</div><h2 data-es="Prepara. Resiste. Contraataca." data-en="Prepare. Survive. Strike back.">Prepara. Resiste. Contraataca.</h2></div><p data-es="Una defensa nunca es solo disparar. Reúne recursos, amplía tu ejército y decide dónde resistir." data-en="Defense is more than firing back. Gather resources, grow your army, and choose where to make your stand.">Una defensa nunca es solo disparar. Reúne recursos, amplía tu ejército y decide dónde resistir.</p></div>
+      <div class="feature-grid">
+        <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11h-6v-6h-4v6H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><h3 data-es="Levanta tu base" data-en="Build your base">Levanta tu base</h3><p data-es="Reúne oro y cobre para construir, producir unidades y reforzar el perímetro." data-en="Collect gold and copper to build, train units, and reinforce your perimeter.">Reúne oro y cobre para construir, producir unidades y reforzar el perímetro.</p></article>
+        <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none"><path d="m12 3 2.2 5.2L20 10l-4.2 3.2L17 19l-5-3-5 3 1.2-5.8L4 10l5.8-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div><h3 data-es="Elige tu doctrina" data-en="Choose your doctrine">Elige tu doctrina</h3><p data-es="Cuatro facciones con unidades, fortalezas y estilos de combate distintos." data-en="Four factions with different units, strengths, and combat styles.">Cuatro facciones con unidades, fortalezas y estilos de combate distintos.</p></article>
+        <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z" stroke="currentColor" stroke-width="1.7"/><path d="m8 12 2.5 2.5L16 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3 data-es="Aguanta las oleadas" data-en="Hold the waves">Aguanta las oleadas</h3><p data-es="Los infectados evolucionan y presionan tus defensas. Protege a tus trabajadores y tu centro." data-en="The infected evolve and pressure your defenses. Protect your workers and command center.">Los infectados evolucionan y presionan tus defensas. Protege a tus trabajadores y tu centro.</p></article>
+        <article class="card"><div class="iconbox"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 20c.4-4 2.1-6 5.5-6s5.1 2 5.5 6m1-5c3.6-.5 6 1.2 6.5 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div><h3 data-es="Lucha en equipo" data-en="Fight together">Lucha en equipo</h3><p data-es="Juega con aliados y bots. Coordina defensas, comparte presión y cubre el mapa." data-en="Play with allies and bots. Coordinate defenses, split the pressure, and cover the map.">Juega con aliados y bots. Coordina defensas, comparte presión y cubre el mapa.</p></article>
+      </div>
+    </section>
+
+    <section id="factions" class="factions">
+      <div class="section-head"><div><div class="section-kicker" data-es="Cuatro formas de luchar" data-en="Four ways to fight">Cuatro formas de luchar</div><h2 data-es="Encuentra tu facción." data-en="Find your faction.">Encuentra tu facción.</h2></div><p data-es="Cada grupo aporta una identidad y una ventaja distinta a la defensa." data-en="Every group brings a different identity and advantage to the defense.">Cada grupo aporta una identidad y una ventaja distinta a la defensa.</p></div>
+      <div class="faction-grid">
+        <article class="faction" style="--faction:#72b8ff"><div class="faction-top"><span class="faction-mark"></span><span class="faction-num">01 / HUMAN</span></div><h3 data-es="Humanos" data-en="Humans">Humanos</h3><p data-es="Disciplina militar, guardianes resistentes y apoyo aéreo veloz." data-en="Military discipline, durable guardians, and fast air support.">Disciplina militar, guardianes resistentes y apoyo aéreo veloz.</p></article>
+        <article class="faction" style="--faction:#efc56e"><div class="faction-top"><span class="faction-mark"></span><span class="faction-num">02 / INCA</span></div><h3 data-es="Incas" data-en="Inca">Incas</h3><p data-es="Tecnología solar y ataques de fuego que dejan una línea ardiente." data-en="Solar technology and fire attacks that leave a burning trail.">Tecnología solar y ataques de fuego que dejan una línea ardiente.</p></article>
+        <article class="faction" style="--faction:#bb9bff"><div class="faction-top"><span class="faction-mark"></span><span class="faction-num">03 / NACAR</span></div><h3 data-es="Nácar" data-en="Nacar">Nácar</h3><p data-es="Tropas espectrales rápidas, hechas para romper el frente y retirarse." data-en="Fast spectral troops built to break the line and pull back.">Tropas espectrales rápidas, hechas para romper el frente y retirarse.</p></article>
+        <article class="faction" style="--faction:#ef8a68"><div class="faction-top"><span class="faction-mark"></span><span class="faction-num">04 / FORJA</span></div><h3 data-es="Forja" data-en="Forja">Forja</h3><p data-es="Unidades pesadas y duraderas que convierten cada avance en una embestida." data-en="Heavy, durable units that turn every advance into a charge.">Unidades pesadas y duraderas que convierten cada avance en una embestida.</p></article>
+      </div>
+    </section>
+
+    <section id="controls" class="play">
+      <article class="play-panel"><div class="section-kicker" data-es="Controla el frente" data-en="Command the front">Controla el frente</div><h3 data-es="Órdenes rápidas, decisiones importantes." data-en="Quick commands. Big decisions.">Órdenes rápidas, decisiones importantes.</h3><p data-es="Los controles principales te dejan mirar el mapa, seleccionar tropas y responder a una amenaza." data-en="Core controls let you scan the map, select troops, and respond to a threat.">Los controles principales te dejan mirar el mapa, seleccionar tropas y responder a una amenaza.</p><div class="controls"><div class="control"><span class="key">FLECHAS</span><span data-es="Mover cámara" data-en="Move camera">Mover cámara</span></div><div class="control"><span class="key">CLIC IZQ.</span><span data-es="Seleccionar" data-en="Select units">Seleccionar</span></div><div class="control"><span class="key">CLIC DER.</span><span data-es="Mover / atacar" data-en="Move / attack">Mover / atacar</span></div><div class="control"><span class="key">ESPACIO</span><span data-es="Centrar base" data-en="Center on base">Centrar base</span></div></div></article>
+      <article class="play-panel"><div class="section-kicker" data-es="Qué encontrarás" data-en="What to expect">Qué encontrarás</div><h3 data-es="Una defensa que evoluciona." data-en="A defense that keeps evolving.">Una defensa que evoluciona.</h3><p data-es="Prepara una economía y unas líneas de defensa antes de que la amenaza crezca." data-en="Build your economy and defensive lines before the threat grows.">Prepara una economía y unas líneas de defensa antes de que la amenaza crezca.</p><ul class="bullet-list"><li data-es="Unidades terrestres, vehículos y apoyo aéreo" data-en="Infantry, vehicles, and air support">Unidades terrestres, vehículos y apoyo aéreo</li><li data-es="Construcción, mejoras y gestión de recursos" data-en="Building, upgrades, and resource management">Construcción, mejoras y gestión de recursos</li><li data-es="Oleadas de infectados y partidas con aliados" data-en="Infected waves and matches with allies">Oleadas de infectados y partidas con aliados</li></ul></article>
+    </section>
+
+    <section class="features" aria-labelledby="start-title">
+      <div class="section-head"><div><div class="section-kicker" data-es="Empieza en minutos" data-en="Ready in minutes">Empieza en minutos</div><h2 id="start-title" data-es="Del escritorio al frente." data-en="From desktop to the frontline.">Del escritorio al frente.</h2></div><p data-es="No necesitas configurar un entorno de desarrollo. Descarga el ejecutable y entra a la partida." data-en="No development setup needed. Download the executable and get into the match.">No necesitas configurar un entorno de desarrollo. Descarga el ejecutable y entra a la partida.</p></div>
+      <div class="feature-grid">
+        <article class="card"><div class="faction-num">01 / DOWNLOAD</div><h3 data-es="Descarga el juego" data-en="Download the game">Descarga el juego</h3><p data-es="Obtén la versión actual desde GitHub Releases." data-en="Get the current build from GitHub Releases.">Obtén la versión actual desde GitHub Releases.</p></article>
+        <article class="card"><div class="faction-num">02 / LAUNCH</div><h3 data-es="Abre el ejecutable" data-en="Launch the executable">Abre el ejecutable</h3><p data-es="La versión de Windows incluye lo necesario para jugar; no instala Python aparte." data-en="The Windows build includes what it needs to run; no separate Python install.">La versión de Windows incluye lo necesario para jugar; no instala Python aparte.</p></article>
+        <article class="card"><div class="faction-num">03 / DEPLOY</div><h3 data-es="Prepara la partida" data-en="Set up your match">Prepara la partida</h3><p data-es="Elige facción, modo y aliados. Después, organiza tu defensa." data-en="Choose your faction, mode, and allies. Then organize your defense.">Elige facción, modo y aliados. Después, organiza tu defensa.</p></article>
+        <article class="card"><div class="faction-num">04 / SURVIVE</div><h3 data-es="Mantén la línea" data-en="Hold the line">Mantén la línea</h3><p data-es="Expande tu base, cuida tus recursos y adapta tu ejército a las oleadas." data-en="Expand your base, protect your resources, and adapt your army to the waves.">Expande tu base, cuida tus recursos y adapta tu ejército a las oleadas.</p></article>
+      </div>
+    </section>
+
+    <section class="download-panel" id="download"><div><h2 data-es="La frontera no se va a defender sola." data-en="The frontier won’t defend itself.">La frontera no se va a defender sola.</h2><p data-es="Descarga Dead Reckoning para Windows y prepara a tu escuadrón." data-en="Download Dead Reckoning for Windows and get your squad ready.">Descarga Dead Reckoning para Windows y prepara a tu escuadrón.</p><div class="download-meta" data-es="Windows 10/11 · Ejecutable independiente · Descarga desde GitHub Releases" data-en="Windows 10/11 · Standalone executable · Download from GitHub Releases">Windows 10/11 · Ejecutable independiente · Descarga desde GitHub Releases</div></div><a class="download" href="https://github.com/patouwu-stack3/Dead-Reckoning/releases/latest/download/Dead.Reckoning.exe"><span data-es="Descargar juego" data-en="Get the game">Descargar juego</span> →</a></section>
+  </main>
+
+  <footer class="footer wrap"><div class="footer-brand"><img src="game-icon.png" alt=""><span>DEAD RECKONING · <span data-es="HECHO PARA RESISTIR" data-en="BUILT TO HOLD">HECHO PARA RESISTIR</span></span></div><a href="https://github.com/patouwu-stack3/Dead-Reckoning" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+  <script>
+    (()=>{
+      const button=document.getElementById('lang-toggle');
+      const title={es:'Dead Reckoning — Estrategia contra la infección',en:'Dead Reckoning — Strategy against the infection'};
+      const description={es:'Defiende tu base, elige una facción y sobrevive a las hordas en Dead Reckoning, un juego de estrategia y supervivencia para Windows.',en:'Defend your base, choose a faction, and survive the hordes in Dead Reckoning, a strategy and survival game for Windows.'};
+      function setLanguage(lang){
+        const next=lang==='en'?'en':'es';
+        document.documentElement.lang=next;
+        document.title=title[next];
+        document.querySelector('meta[name="description"]').content=description[next];
+        document.querySelectorAll('[data-'+next+']').forEach(node=>{
+          const value=node.getAttribute('data-'+next);
+          if(node.tagName==='META')node.content=value;else node.textContent=value;
+        });
+        document.querySelectorAll('[data-label-'+next+']').forEach(node=>node.setAttribute('aria-label',node.getAttribute('data-label-'+next)));
+        button.textContent=next==='es'?'EN':'ES';
+        button.setAttribute('aria-label',next==='es'?'Switch to English':'Cambiar a español');
+        try{localStorage.setItem('dead-reckoning-language',next)}catch{}
+      }
+      button.addEventListener('click',()=>setLanguage(document.documentElement.lang==='es'?'en':'es'));
+      let saved='es';try{saved=localStorage.getItem('dead-reckoning-language')||'es'}catch{}
+      setLanguage(saved);
+    })();
+  </script>
 </body>
 </html>
