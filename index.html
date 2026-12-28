@@ -106,7 +106,7 @@
     </section>
 
     <section class="download-panel current-release" id="download" aria-labelledby="current-release-heading"><div class="current-release-copy"><div class="section-kicker" data-es="Descarga actual" data-en="Current download">Descarga actual</div><h2 id="current-release-heading" data-es="Versión más reciente" data-en="Latest release">Versión más reciente</h2><div class="current-version" id="current-release-version">Cargando…</div><p class="current-release-state" id="current-release-state" aria-live="polite">Consultando GitHub Releases…</p><div class="download-meta" id="download-status" aria-live="polite"></div></div><a id="current-release-action" class="download" href="#" hidden><span>Descargar</span> →</a></section>
-<section class="releases release-history" id="releases" aria-labelledby="releases-title"><div class="section-head"><div><div class="section-kicker" data-es="El archivo completo" data-en="The full archive">El archivo completo</div><h2 id="releases-title" data-es="Versiones anteriores" data-en="Previous versions">Versiones anteriores</h2></div><p data-es="Cada versión publicada aparece aquí automáticamente. Solo verás un botón si GitHub tiene un ejecutable adjunto." data-en="Every published version appears here automatically. A download button appears only when GitHub has an executable attached.">Cada versión publicada aparece aquí automáticamente. Solo verás un botón si GitHub tiene un ejecutable adjunto.</p></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-loading">Cargando versiones…</p></div></section>
+<section class="releases release-history" id="releases" aria-labelledby="releases-title"><div class="section-head"><div><div class="section-kicker" data-es="El archivo completo" data-en="The full archive">El archivo completo</div><h2 id="releases-title" data-es="Versiones anteriores" data-en="Previous versions">Versiones anteriores</h2></div><p data-es="Cada versión publicada aparece aquí automáticamente. Solo verás un botón si GitHub tiene un ejecutable adjunto." data-en="Every published version appears here automatically. A download button appears only when GitHub has an executable attached.">Cada versión publicada aparece aquí automáticamente. Solo verás un botón si GitHub tiene un ejecutable adjunto.</p></div><div id="release-list" class="release-list" aria-live="polite"><p class="release-loading">Cargando versiones…</p></div><button id="release-more" class="lang" type="button" data-es="Ver más" data-en="Show more" hidden>Ver más</button></section>
   </main>
 
   <footer class="footer wrap"><div class="footer-brand"><img src="game-icon.png" alt=""><span>DEAD RECKONING · <span data-es="HECHO PARA RESISTIR" data-en="BUILT TO HOLD">HECHO PARA RESISTIR</span></span></div><a href="https://github.com/patouwu-stack3/Dead-Reckoning" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
@@ -144,9 +144,42 @@
       const currentAction = document.getElementById('current-release-action');
       const status = document.getElementById('download-status');
       const list = document.getElementById('release-list');
+      const moreButton = document.getElementById('release-more');
       const english = () => document.documentElement.lang === 'en';
       const say = (es, en) => english() ? en : es;
-      const executable = release => (release.assets || []).find(asset => /\.exe$/i.test(asset.name) && /^https:\/\/github\.com\/patouwu-stack3\/Dead-Reckoning\/releases\/download\//.test(asset.browser_download_url));
+      const executable = release => (release.assets || []).find(asset => asset.name.toLowerCase().endsWith('.exe') && asset.browser_download_url.startsWith('https://github.com/patouwu-stack3/Dead-Reckoning/releases/download/'));
+      function compareVersionsDesc(a, b) {
+        const parse = tag => {
+          const text = String(tag);
+          const withoutPrefix = text.toLowerCase().startsWith('v') ? text.slice(1) : text;
+          const numericPart = withoutPrefix.split('-')[0].split('+')[0];
+          const parts = numericPart.split('.').map(Number);
+          return parts.length && parts.every(Number.isInteger) ? {parts, prerelease: withoutPrefix.includes('-')} : null;
+        };
+        const left = parse(a.tag_name), right = parse(b.tag_name);
+        if (left && right) {
+          for (let i = 0; i < Math.max(left.parts.length, right.parts.length); i++) {
+            const difference = (right.parts[i] || 0) - (left.parts[i] || 0);
+            if (difference) return difference;
+          }
+          if (left.prerelease !== right.prerelease) return left.prerelease ? 1 : -1;
+        }
+        return new Date(b.published_at) - new Date(a.published_at);
+      }
+      async function getAllReleases() {
+        const releases = [];
+        let page = 1;
+        while (true) {
+          const response = await fetch(`${api}&page=${page}`, {headers:{Accept:'application/vnd.github+json'}});
+          if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+          const batch = await response.json();
+          releases.push(...batch);
+          if (batch.length < 100) return releases;
+          page++;
+        }
+      }
+      let previousReleases = [];
+      let visiblePreviousCount = 3;
       function previousCard(release) {
         const asset = executable(release);
         const item = document.createElement('article'); item.className = 'release-item';
@@ -158,51 +191,58 @@
         if (asset) { const link = document.createElement('a'); link.className = 'download'; link.href = asset.browser_download_url; link.textContent = say('Descargar', 'Download'); link.setAttribute('aria-label', say(`Descargar ${release.tag_name}`, `Download ${release.tag_name}`)); item.append(link); }
         return item;
       }
-      fetch(api, {headers:{Accept:'application/vnd.github+json'}})
-        .then(response => { if (!response.ok) throw new Error(); return response.json(); })
-        .then(releases => {
-          const published = releases.filter(release => !release.draft);
-          const current = published[0];
-          const latestDownload = published.find(executable);
-          if (current) {
-            currentVersion.textContent = current.tag_name;
-            const currentAsset = executable(current);
-            if (currentAsset) {
-              currentState.textContent = say('Ejecutable de esta versión disponible en GitHub Releases.', 'This version’s executable is available on GitHub Releases.');
-              currentAction.href = currentAsset.browser_download_url;
-              currentAction.querySelector('span').textContent = say(`Descargar ${current.tag_name}`, `Download ${current.tag_name}`);
-              currentAction.hidden = false;
-            } else {
-              currentState.textContent = say('Esta versión está publicada, pero no tiene Dead.Reckoning.exe adjunto.', 'This release is published, but Dead.Reckoning.exe is not attached.');
-              currentAction.hidden = true;
-            }
+      function renderPreviousReleases() {
+        list.replaceChildren(...previousReleases.slice(0, visiblePreviousCount).map(previousCard));
+        if (!previousReleases.length) list.textContent = say('Todavía no hay versiones anteriores.', 'There are no previous versions yet.');
+        moreButton.hidden = previousReleases.length <= visiblePreviousCount;
+      }
+      moreButton.addEventListener('click', () => {
+        visiblePreviousCount += 3;
+        renderPreviousReleases();
+      });
+      getAllReleases().then(releases => {
+        const published = releases.filter(release => !release.draft).sort(compareVersionsDesc);
+        const current = published[0];
+        const latestDownload = published.find(executable);
+        if (current) {
+          currentVersion.textContent = current.tag_name;
+          const currentAsset = executable(current);
+          if (currentAsset) {
+            currentState.textContent = say('Ejecutable de esta versión disponible en GitHub Releases.', 'This version’s executable is available on GitHub Releases.');
+            currentAction.href = currentAsset.browser_download_url;
+            currentAction.querySelector('span').textContent = say(`Descargar ${current.tag_name}`, `Download ${current.tag_name}`);
+            currentAction.hidden = false;
           } else {
-            currentVersion.textContent = say('Sin versiones publicadas', 'No published releases');
-            currentState.textContent = say('GitHub no devolvió versiones publicadas.', 'GitHub returned no published releases.');
+            currentState.textContent = say('Esta versión está publicada, pero no tiene Dead.Reckoning.exe adjunto.', 'This release is published, but Dead.Reckoning.exe is not attached.');
             currentAction.hidden = true;
           }
-          if (latestDownload) {
-            const url = executable(latestDownload).browser_download_url;
-            primary.href = url;
-            primary.querySelector('span').textContent = say(`Descargar ${latestDownload.tag_name} para Windows`, `Download ${latestDownload.tag_name} for Windows`);
-            status.textContent = latestDownload.tag_name === (current && current.tag_name)
-              ? say(`Versión actual descargable: ${latestDownload.tag_name}.`, `Current downloadable version: ${latestDownload.tag_name}.`)
-              : say(`La descarga más reciente disponible es ${latestDownload.tag_name}; ${current ? current.tag_name + ' no tiene ejecutable.' : 'no hay ejecutable en la versión actual.'}`, `The latest available download is ${latestDownload.tag_name}; ${current ? current.tag_name + ' has no executable.' : 'the current release has no executable.'}`);
-          } else {
-            primary.removeAttribute('href'); primary.setAttribute('aria-disabled', 'true');
-            status.textContent = say('No hay ejecutables disponibles en los Releases publicados.', 'No executables are available in published releases.');
-          }
-          list.replaceChildren(...published.slice(1).map(previousCard));
-          if (published.length <= 1) list.textContent = say('Todavía no hay versiones anteriores.', 'There are no previous versions yet.');
-        })
-        .catch(() => {
-          currentVersion.textContent = say('No se pudo consultar GitHub', 'Could not check GitHub');
-          currentState.textContent = say('No se pudo actualizar la información de versiones.', 'Release information could not be updated.');
-          status.textContent = say('La descarga de respaldo apunta a v1.0.7.', 'Fallback download points to v1.0.7.');
-          primary.href = fallback;
-          list.replaceChildren(); const message = document.createElement('p'); message.className = 'release-error';
-          message.textContent = say('No se pudo cargar el historial de versiones.', 'Could not load release history.'); list.append(message);
-        });
+        } else {
+          currentVersion.textContent = say('Sin versiones publicadas', 'No published releases');
+          currentState.textContent = say('GitHub no devolvió versiones publicadas.', 'GitHub returned no published releases.');
+          currentAction.hidden = true;
+        }
+        if (latestDownload) {
+          const url = executable(latestDownload).browser_download_url;
+          primary.href = url;
+          primary.querySelector('span').textContent = say(`Descargar ${latestDownload.tag_name} para Windows`, `Download ${latestDownload.tag_name} for Windows`);
+          status.textContent = latestDownload.tag_name === (current && current.tag_name)
+            ? say(`Versión actual descargable: ${latestDownload.tag_name}.`, `Current downloadable version: ${latestDownload.tag_name}.`)
+            : say(`La descarga más reciente disponible es ${latestDownload.tag_name}; ${current ? current.tag_name + ' no tiene ejecutable.' : 'no hay ejecutable en la versión actual.'}`, `The latest available download is ${latestDownload.tag_name}; ${current ? current.tag_name + ' has no executable.' : 'the current release has no executable.'}`);
+        } else {
+          primary.removeAttribute('href'); primary.setAttribute('aria-disabled', 'true');
+          status.textContent = say('No hay ejecutables disponibles en los Releases publicados.', 'No executables are available in published releases.');
+        }
+        previousReleases = published.slice(1);
+        renderPreviousReleases();
+      }).catch(() => {
+        currentVersion.textContent = say('No se pudo consultar GitHub', 'Could not check GitHub');
+        currentState.textContent = say('No se pudo actualizar la información de versiones.', 'Release information could not be updated.');
+        status.textContent = say('La descarga de respaldo apunta a v1.0.7.', 'Fallback download points to v1.0.7.');
+        primary.href = fallback;
+        list.replaceChildren(); const message = document.createElement('p'); message.className = 'release-error';
+        message.textContent = say('No se pudo cargar el historial de versiones.', 'Could not load release history.'); list.append(message);
+        moreButton.hidden = true;
+      });
     })();
   </script>
 </body>
